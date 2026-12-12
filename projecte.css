@@ -1,0 +1,549 @@
+/* =========================================================
+   projecte.css - Full d'estils compartit per totes les pàgines
+   Projecte acadèmic inspirat en GAME (web no oficial)
+   ========================================================= */
+
+/* ---------- Colors del projecte ----------
+   Es guarden en variables per no repetir-los.
+   Per fer-les servir s'escriu: var(--nom-variable) */
+:root {
+    --game: #6a1b9a;          /* morat de GAME */
+    --game-clar: #8e24aa;     /* morat més clar (efecte hover) */
+    --game-fosc: #2d0a45;     /* morat molt fosc (capçalera) */
+    --game-suau: #f3e5f5;     /* morat molt suau (fons) */
+    --playstation: #003791;   /* blau PlayStation */
+    --xbox: #107c10;          /* verd Xbox */
+    --nintendo: #e60012;      /* vermell Nintendo */
+}
+
+/* ---------- Estils generals ---------- */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #222222;
+    background-color: #f4f2f7;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h2 {
+    color: var(--game-fosc);
+    border-bottom: 3px solid var(--game);
+    padding-bottom: 5px;
+}
+
+a {
+    color: var(--game);
+}
+
+/* Contorn visible quan es navega amb el teclat (tecla Tab) */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid #ffbf00;
+    outline-offset: 2px;
+}
+
+/* ---------- Capçalera i menú ---------- */
+header {
+    background-color: var(--game-fosc);
+    color: #ffffff;
+}
+
+/* Logotip a l'esquerra i menú a la dreta */
+.capcalera {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo img {
+    height: 50px;
+    display: block;
+    color: #ffffff; /* color del text alternatiu si falta la imatge */
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 10px;
+}
+
+nav a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 4px;
+}
+
+nav a:hover {
+    background-color: var(--game-clar);
+}
+
+/* Pàgina on es troba l'usuari */
+nav a.actiu {
+    background-color: var(--game);
+}
+
+/* Barra de plataformes: cada enllaç té el color de la seva marca */
+.menu-plataformes {
+    background-color: #1a0629;
+}
+
+.menu-plataformes ul {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    gap: 0;
+}
+
+.menu-plataformes a {
+    text-transform: uppercase;
+    font-size: 14px;
+    border-radius: 0;
+    border-bottom: 4px solid transparent;
+}
+
+.menu-plataformes a.ps {
+    border-bottom-color: var(--playstation);
+}
+
+.menu-plataformes a.xbox {
+    border-bottom-color: var(--xbox);
+}
+
+.menu-plataformes a.nintendo {
+    border-bottom-color: var(--nintendo);
+}
+
+/* En passar el ratolí, el fons agafa el color de la marca */
+.menu-plataformes a.ps:hover {
+    background-color: var(--playstation);
+}
+
+.menu-plataformes a.xbox:hover {
+    background-color: var(--xbox);
+}
+
+.menu-plataformes a.nintendo:hover {
+    background-color: var(--nintendo);
+}
+
+/* ---------- Contingut principal ---------- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Bàner gran de la pàgina d'inici */
+.banner {
+    background-color: var(--game-fosc);
+    background-image: linear-gradient(120deg, var(--game-fosc), var(--game) 60%, var(--game-clar));
+    color: #ffffff;
+    border-radius: 12px 12px 0 0; /* sense arrodonir a baix: a sota hi ha la franja */
+    padding: 50px 40px;
+    margin-top: 10px;
+}
+
+.banner h1 {
+    font-size: 44px;
+    margin-top: 0;
+}
+
+.banner p {
+    max-width: 600px;
+    font-size: 18px;
+}
+
+/* Tres franges de colors de les marques sota el bàner */
+.franja-marques {
+    display: flex;
+    height: 8px;
+    margin: 0 0 10px 0;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+}
+
+.franja-marques span {
+    flex: 1;
+}
+
+/* Botó (enllaç amb aspecte de botó) */
+.boto {
+    display: inline-block;
+    background-color: #ffffff;
+    color: var(--game);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: 2px solid var(--game);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.boto:hover {
+    background-color: var(--game-suau);
+}
+
+/* El botó del formulari és morat amb text blanc */
+form .boto {
+    background-color: var(--game);
+    color: #ffffff;
+}
+
+form .boto:hover {
+    background-color: var(--game-clar);
+}
+
+/* ---------- Targetes de videojocs ---------- */
+.graella {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Graella de dues columnes (pàgina Videojocs) */
+.graella-dos {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.targeta {
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border-top: 6px solid var(--game);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.targeta:hover {
+    box-shadow: 0 4px 16px rgba(106, 27, 154, 0.4);
+}
+
+/* La vora de dalt de cada targeta té el color de la seva plataforma */
+.targeta.ps {
+    border-top-color: var(--playstation);
+}
+
+.targeta.xbox {
+    border-top-color: var(--xbox);
+}
+
+.targeta.nintendo {
+    border-top-color: var(--nintendo);
+}
+
+.targeta img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background-color: #cccccc; /* es veu si la imatge no existeix */
+}
+
+.targeta h3,
+.targeta p {
+    margin: 10px 15px;
+}
+
+.genere {
+    font-weight: bold;
+    color: var(--game);
+}
+
+/* Etiqueta petita amb el color de cada plataforma */
+.etiqueta {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+.targeta .etiqueta {
+    margin-bottom: 0;
+}
+
+/* Colors de fons de cada marca (serveixen per a etiquetes i caixes) */
+.fons-ps {
+    background-color: var(--playstation);
+}
+
+.fons-xbox {
+    background-color: var(--xbox);
+}
+
+.fons-nintendo {
+    background-color: var(--nintendo);
+}
+
+/* ---------- Plataformes (pàgina d'inici) ---------- */
+.plataformes {
+    display: flex;
+    gap: 20px;
+}
+
+.plataforma {
+    flex: 1;
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.plataforma h3 {
+    font-size: 26px;
+    margin: 0 0 10px 0;
+}
+
+.plataforma p {
+    margin: 0;
+}
+
+/* En passar el ratolí, la caixa s'aixeca una mica */
+.plataforma:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Logotip de cada marca (dins dels títols h2 i h3) */
+.logo-marca {
+    height: 50px;
+    display: block;
+    margin: 0 auto;
+    color: #ffffff; /* color del text alternatiu si falta la imatge */
+}
+
+/* ---------- Títols de plataforma (pàgina Videojocs) ---------- */
+.titol-plataforma {
+    color: #ffffff;
+    border-bottom: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+/* Al títol, el logotip va a l'esquerra */
+.titol-plataforma .logo-marca {
+    height: 40px;
+    margin: 0;
+}
+
+/* ---------- Franja de serveis ---------- */
+.serveis {
+    display: flex;
+    gap: 20px;
+}
+
+.servei {
+    flex: 1;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 10px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Cercle morat amb una icona dins */
+.icona {
+    display: block;
+    width: 60px;
+    height: 60px;
+    margin: 10px auto 0 auto;
+    line-height: 60px;
+    font-size: 28px;
+    background-color: var(--game-suau);
+    border-radius: 50%;
+}
+
+/* ---------- Blocs de text (Sobre GAME, Privadesa) ---------- */
+.bloc {
+    background-color: #ffffff;
+    border-left: 6px solid var(--game);
+    border-radius: 10px;
+    padding: 10px 25px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Taula ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+th,
+td {
+    border: 1px solid #dddddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--game);
+    color: #ffffff;
+}
+
+/* Files alternes amb un morat molt suau per llegir millor */
+tr:nth-child(even) {
+    background-color: var(--game-suau);
+}
+
+/* ---------- Formulari ---------- */
+.avis {
+    background-color: #fff3cd;
+    border: 2px solid #b38600;
+    border-radius: 10px;
+    padding: 10px 20px;
+    max-width: 560px;
+}
+
+form {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px 25px;
+    max-width: 600px;
+    border-top: 6px solid var(--game);
+}
+
+form label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #888888;
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* La casella de privadesa va al costat del text */
+form .casella {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+form .casella input {
+    width: auto;
+    margin: 0;
+}
+
+form .casella label {
+    margin: 0;
+    font-weight: normal;
+}
+
+/* ---------- Peu de pàgina ---------- */
+footer {
+    background-color: var(--game-fosc);
+    color: #ffffff;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 6px solid var(--game);
+}
+
+/* Tres columnes d'enllaços */
+.peu-columnes {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+footer h2 {
+    color: #ffffff;
+    font-size: 18px;
+    border-bottom: 2px solid var(--game-clar);
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer li {
+    margin-bottom: 8px;
+}
+
+footer a {
+    color: #ffffff;
+}
+
+footer a:hover {
+    color: #e1bee7;
+}
+
+.nota {
+    font-size: 14px;
+    color: #d6c8e0;
+    text-align: center;
+}
+
+/* ---------- Responsive: tauletes ---------- */
+@media (max-width: 900px) {
+    .graella {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- Responsive: mòbils ---------- */
+@media (max-width: 600px) {
+    .capcalera {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .graella,
+    .graella-dos,
+    .peu-columnes {
+        grid-template-columns: 1fr;
+    }
+
+    .plataformes,
+    .serveis {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .banner {
+        padding: 30px 20px;
+    }
+
+    .banner h1 {
+        font-size: 30px;
+    }
+}

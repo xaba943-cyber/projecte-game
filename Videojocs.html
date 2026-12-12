@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videojocs | Catàleg PlayStation, Xbox i Nintendo - GAME</title>
+    <meta name="description" content="Petit catàleg de videojocs per a PlayStation, Xbox i Nintendo amb gènere, descripció i taula comparativa.">
+    <link rel="stylesheet" href="projecte.css">
+
+    <!-- Dades estructurades Schema.org (JSON-LD): la llista de videojocs del catàleg -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Catàleg de videojocs",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                    "@type": "VideoGame",
+                    "name": "Gran Turismo 7",
+                    "gamePlatform": "PlayStation",
+                    "genre": "Conducció"
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                    "@type": "VideoGame",
+                    "name": "Ratchet & Clank: Rift Apart",
+                    "gamePlatform": "PlayStation",
+                    "genre": "Acció i plataformes"
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                    "@type": "VideoGame",
+                    "name": "Forza Horizon 5",
+                    "gamePlatform": "Xbox",
+                    "genre": "Conducció"
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                    "@type": "VideoGame",
+                    "name": "Halo Infinite",
+                    "gamePlatform": "Xbox",
+                    "genre": "Acció en primera persona"
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                    "@type": "VideoGame",
+                    "name": "Mario Kart 8 Deluxe",
+                    "gamePlatform": "Nintendo",
+                    "genre": "Curses"
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 6,
+                "item": {
+                    "@type": "VideoGame",
+                    "name": "The Legend of Zelda: Tears of the Kingdom",
+                    "gamePlatform": "Nintendo",
+                    "genre": "Aventura"
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <!-- Logotip i menú principal -->
+        <div class="capcalera">
+            <a class="logo" href="index.html">
+                <img src="Fotos/logo_game.png" alt="Logotip de GAME - anar a l'inici">
+            </a>
+            <nav aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a class="actiu" href="Videojocs.html" aria-current="page">Videojocs</a></li>
+                    <li><a href="Sobre_GAME.html">Sobre GAME</a></li>
+                    <li><a href="Contacte.html">Contacte</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Barra de plataformes (porta a cada secció de Videojocs) -->
+        <nav class="menu-plataformes" aria-label="Plataformes">
+            <ul>
+                <li><a class="ps" href="Videojocs.html#playstation">PlayStation</a></li>
+                <li><a class="xbox" href="Videojocs.html#xbox">Xbox</a></li>
+                <li><a class="nintendo" href="Videojocs.html#nintendo">Nintendo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Videojocs</h1>
+        <p>
+            En aquesta pàgina hi ha una petita selecció de videojocs organitzada per plataforma.
+            De cada joc s'indica el gènere i una breu descripció. No es mostren preus.
+        </p>
+
+        <!-- Secció PlayStation -->
+        <section id="playstation">
+            <h2 class="titol-plataforma fons-ps"><img class="logo-marca" src="Fotos/logo_playstation.png" alt="PlayStation"></h2>
+            <div class="graella graella-dos">
+                <article class="targeta ps">
+                    <img src="Fotos/ps1.jpg" alt="Portada de Gran Turismo 7">
+                    <p class="etiqueta fons-ps">PlayStation</p>
+                    <h3>Gran Turismo 7</h3>
+                    <p class="genere">Gènere: Conducció</p>
+                    <p>Simulador de cotxes amb circuits reals i molts vehicles per col·leccionar.</p>
+                </article>
+                <article class="targeta ps">
+                    <img src="Fotos/ps2.jpg" alt="Portada de Ratchet &amp; Clank: Rift Apart">
+                    <p class="etiqueta fons-ps">PlayStation</p>
+                    <h3>Ratchet &amp; Clank: Rift Apart</h3>
+                    <p class="genere">Gènere: Acció i plataformes</p>
+                    <p>Aventura plena d'acció on els protagonistes viatgen entre dimensions diferents.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Secció Xbox -->
+        <section id="xbox">
+            <h2 class="titol-plataforma fons-xbox"><img class="logo-marca" src="Fotos/logo_xbox.png" alt="Xbox"></h2>
+            <div class="graella graella-dos">
+                <article class="targeta xbox">
+                    <img src="Fotos/xbox1.jpg" alt="Portada de Forza Horizon 5">
+                    <p class="etiqueta fons-xbox">Xbox</p>
+                    <h3>Forza Horizon 5</h3>
+                    <p class="genere">Gènere: Conducció</p>
+                    <p>Curses en un món obert amb paisatges molt variats inspirats en Mèxic.</p>
+                </article>
+                <article class="targeta xbox">
+                    <img src="Fotos/xbox2.jpg" alt="Portada de Halo Infinite">
+                    <p class="etiqueta fons-xbox">Xbox</p>
+                    <h3>Halo Infinite</h3>
+                    <p class="genere">Gènere: Acció en primera persona</p>
+                    <p>Nova aventura del Master Chief, amb campanya i mode multijugador.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Secció Nintendo -->
+        <section id="nintendo">
+            <h2 class="titol-plataforma fons-nintendo"><img class="logo-marca" src="Fotos/logo_nintendo.png" alt="Nintendo"></h2>
+            <div class="graella graella-dos">
+                <article class="targeta nintendo">
+                    <img src="Fotos/nintendo1.jpg" alt="Portada de Mario Kart 8 Deluxe">
+                    <p class="etiqueta fons-nintendo">Nintendo</p>
+                    <h3>Mario Kart 8 Deluxe</h3>
+                    <p class="genere">Gènere: Curses</p>
+                    <p>Curses divertides amb els personatges de Nintendo, ideals per jugar en grup.</p>
+                </article>
+                <article class="targeta nintendo">
+                    <img src="Fotos/nintendo2.jpg" alt="Portada de The Legend of Zelda: Tears of the Kingdom">
+                    <p class="etiqueta fons-nintendo">Nintendo</p>
+                    <h3>The Legend of Zelda: Tears of the Kingdom</h3>
+                    <p class="genere">Gènere: Aventura</p>
+                    <p>Exploració d'un gran món obert amb trencaclosques i combats.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Taula comparativa -->
+        <section>
+            <h2>Comparativa de videojocs</h2>
+            <table>
+                <caption>Videojocs del catàleg segons plataforma i gènere</caption>
+                <tr>
+                    <th scope="col">Videojoc</th>
+                    <th scope="col">Plataforma</th>
+                    <th scope="col">Gènere</th>
+                </tr>
+                <tr>
+                    <td>Gran Turismo 7</td>
+                    <td><span class="etiqueta fons-ps">PlayStation</span></td>
+                    <td>Conducció</td>
+                </tr>
+                <tr>
+                    <td>Ratchet &amp; Clank: Rift Apart</td>
+                    <td><span class="etiqueta fons-ps">PlayStation</span></td>
+                    <td>Acció i plataformes</td>
+                </tr>
+                <tr>
+                    <td>Forza Horizon 5</td>
+                    <td><span class="etiqueta fons-xbox">Xbox</span></td>
+                    <td>Conducció</td>
+                </tr>
+                <tr>
+                    <td>Halo Infinite</td>
+                    <td><span class="etiqueta fons-xbox">Xbox</span></td>
+                    <td>Acció en primera persona</td>
+                </tr>
+                <tr>
+                    <td>Mario Kart 8 Deluxe</td>
+                    <td><span class="etiqueta fons-nintendo">Nintendo</span></td>
+                    <td>Curses</td>
+                </tr>
+                <tr>
+                    <td>The Legend of Zelda: Tears of the Kingdom</td>
+                    <td><span class="etiqueta fons-nintendo">Nintendo</span></td>
+                    <td>Aventura</td>
+                </tr>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <!-- Peu de pàgina en tres columnes -->
+        <div class="peu-columnes">
+            <section>
+                <h2>GAME</h2>
+                <ul>
+                    <li><a href="Sobre_GAME.html">Sobre GAME</a></li>
+                    <li><a href="Videojocs.html">Videojocs</a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Ajuda</h2>
+                <ul>
+                    <li><a href="Contacte.html">Contacte</a></li>
+                    <li><a href="Privadesa.html">Política de privadesa</a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Plataformes</h2>
+                <ul>
+                    <li><a href="Videojocs.html#playstation">PlayStation</a></li>
+                    <li><a href="Videojocs.html#xbox">Xbox</a></li>
+                    <li><a href="Videojocs.html#nintendo">Nintendo</a></li>
+                </ul>
+            </section>
+        </div>
+        <p class="nota">Web no oficial inspirada en GAME.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacte | GAME</title>
+    <meta name="description" content="Formulari de contacte de GAME per a consultes sobre videojocs, productes de segona mà i altres temes.">
+    <link rel="stylesheet" href="projecte.css">
+</head>
+<body>
+
+    <header>
+        <!-- Logotip i menú principal -->
+        <div class="capcalera">
+            <a class="logo" href="index.html">
+                <img src="Fotos/logo_game.png" alt="Logotip de GAME - anar a l'inici">
+            </a>
+            <nav aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="Videojocs.html">Videojocs</a></li>
+                    <li><a href="Sobre_GAME.html">Sobre GAME</a></li>
+                    <li><a class="actiu" href="Contacte.html" aria-current="page">Contacte</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Barra de plataformes (porta a cada secció de Videojocs) -->
+        <nav class="menu-plataformes" aria-label="Plataformes">
+            <ul>
+                <li><a class="ps" href="Videojocs.html#playstation">PlayStation</a></li>
+                <li><a class="xbox" href="Videojocs.html#xbox">Xbox</a></li>
+                <li><a class="nintendo" href="Videojocs.html#nintendo">Nintendo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Contacte</h1>
+
+        <!-- Avís visible: el formulari no envia dades -->
+        <p class="avis">
+            <strong>Formulari de demostració:</strong> no envia ni desa cap dada.
+        </p>
+
+        <section>
+            <h2>Envia'ns la teva consulta</h2>
+            <!-- Els camps no tenen atribut "name": així el navegador no envia cap dada -->
+            <form action="#">
+                <label for="nom">Nom *</label>
+                <input type="text" id="nom" autocomplete="name" required>
+
+                <label for="correu">Correu electrònic *</label>
+                <input type="email" id="correu" autocomplete="email" required>
+
+                <label for="motiu">Motiu de consulta *</label>
+                <select id="motiu" required>
+                    <option value="">-- Tria una opció --</option>
+                    <option value="videojocs">Informació sobre videojocs</option>
+                    <option value="segona-ma">Productes de segona mà</option>
+                    <option value="altres">Altres consultes</option>
+                </select>
+
+                <label for="missatge">Missatge *</label>
+                <textarea id="missatge" rows="6" required></textarea>
+
+                <!-- Casella de privadesa: NO està marcada inicialment -->
+                <div class="casella">
+                    <input type="checkbox" id="privadesa" required>
+                    <label for="privadesa">He llegit i accepto la <a href="Privadesa.html">política de privadesa</a> *</label>
+                </div>
+
+                <button type="submit" class="boto">Enviar</button>
+            </form>
+            <p>Els camps marcats amb * són obligatoris.</p>
+        </section>
+    </main>
+
+    <footer>
+        <!-- Peu de pàgina en tres columnes -->
+        <div class="peu-columnes">
+            <section>
+                <h2>GAME</h2>
+                <ul>
+                    <li><a href="Sobre_GAME.html">Sobre GAME</a></li>
+                    <li><a href="Videojocs.html">Videojocs</a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Ajuda</h2>
+                <ul>
+                    <li><a href="Contacte.html">Contacte</a></li>
+                    <li><a href="Privadesa.html">Política de privadesa</a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Plataformes</h2>
+                <ul>
+                    <li><a href="Videojocs.html#playstation">PlayStation</a></li>
+                    <li><a href="Videojocs.html#xbox">Xbox</a></li>
+                    <li><a href="Videojocs.html#nintendo">Nintendo</a></li>
+                </ul>
+            </section>
+        </div>
+        <p class="nota">Web no oficial inspirada en GAME.</p>
+    </footer>
+
+</body>
+</html>
