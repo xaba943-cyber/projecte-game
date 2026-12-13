@@ -59,7 +59,7 @@
                 "position": 5,
                 "item": {
                     "@type": "VideoGame",
-                    "name": "Mario Kart 8 Deluxe",
+                    "name": "Mario Kart 8",
                     "gamePlatform": "Nintendo",
                     "genre": "Curses"
                 }
@@ -79,6 +79,8 @@
     </script>
 </head>
 <body>
+    <!-- Enllaç per saltar el menú amb el teclat (apareix en prémer Tab) -->
+    <a class="saltar-contingut" href="#contingut">Salta al contingut principal</a>
 
     <header>
         <!-- Logotip i menú principal -->
@@ -106,7 +108,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="contingut">
         <h1>Videojocs</h1>
         <p>
             En aquesta pàgina hi ha una petita selecció de videojocs organitzada per plataforma.
@@ -162,7 +164,7 @@
                 <article class="targeta nintendo">
                     <img src="Fotos/nintendo1.jpg" alt="Portada de Mario Kart 8">
                     <p class="etiqueta fons-nintendo">Nintendo</p>
-                    <h3>Mario Kart 8 Deluxe</h3>
+                    <h3>Mario Kart 8</h3>
                     <p class="genere">Gènere: Curses</p>
                     <p>Curses divertides amb els personatges de Nintendo, ideals per jugar en grup.</p>
                 </article>
@@ -179,44 +181,51 @@
         <!-- Taula comparativa -->
         <section>
             <h2>Comparativa de videojocs</h2>
+            <!-- Contenidor: al mòbil la taula es pot desplaçar de costat -->
+            <div class="taula-responsive" role="region" aria-label="Comparativa de videojocs" tabindex="0">
             <table>
                 <caption>Videojocs del catàleg segons plataforma i gènere</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Videojoc</th>
+                        <th scope="col">Plataforma</th>
+                        <th scope="col">Gènere</th>
+                    </tr>
+                </thead>
+                <tbody>
                 <tr>
-                    <th scope="col">Videojoc</th>
-                    <th scope="col">Plataforma</th>
-                    <th scope="col">Gènere</th>
-                </tr>
-                <tr>
-                    <td>Gran Turismo 7</td>
+                    <th scope="row">Gran Turismo 7</th>
                     <td><span class="etiqueta fons-ps">PlayStation</span></td>
                     <td>Conducció</td>
                 </tr>
                 <tr>
-                    <td>Ratchet &amp; Clank: Rift Apart</td>
+                    <th scope="row">Ratchet &amp; Clank: Rift Apart</th>
                     <td><span class="etiqueta fons-ps">PlayStation</span></td>
                     <td>Acció i plataformes</td>
                 </tr>
                 <tr>
-                    <td>Forza Horizon 5</td>
+                    <th scope="row">Forza Horizon 5</th>
                     <td><span class="etiqueta fons-xbox">Xbox</span></td>
                     <td>Conducció</td>
                 </tr>
                 <tr>
-                    <td>Halo Infinite</td>
+                    <th scope="row">Halo Infinite</th>
                     <td><span class="etiqueta fons-xbox">Xbox</span></td>
                     <td>Acció en primera persona</td>
                 </tr>
                 <tr>
-                    <td>Mario Kart 8 Deluxe</td>
+                    <th scope="row">Mario Kart 8</th>
                     <td><span class="etiqueta fons-nintendo">Nintendo</span></td>
                     <td>Curses</td>
                 </tr>
                 <tr>
-                    <td>The Legend of Zelda: Tears of the Kingdom</td>
+                    <th scope="row">The Legend of Zelda: Tears of the Kingdom</th>
                     <td><span class="etiqueta fons-nintendo">Nintendo</span></td>
                     <td>Aventura</td>
                 </tr>
+                </tbody>
             </table>
+            </div>
         </section>
     </main>
 
@@ -227,7 +236,7 @@
                 <h2>GAME</h2>
                 <ul>
                     <li><a href="Sobre_GAME.html">Sobre GAME</a></li>
-                    <li><a href="Videojocs.html">Videojocs</a></li>
+                    <li><a href="Videojocs.html" aria-current="page">Videojocs</a></li>
                 </ul>
             </section>
             <section>

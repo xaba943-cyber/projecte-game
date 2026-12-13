@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacte | GAME</title>
-    <meta name="description" content="Formulari de contacte de GAME per a consultes sobre videojocs, productes de segona mà i altres temes.">
+    <title>Contacte (formulari de demostració) | GAME - web no oficial</title>
+    <meta name="description" content="Formulari de contacte de demostració d'un projecte acadèmic inspirat en GAME. No envia ni desa les dades introduïdes.">
     <link rel="stylesheet" href="projecte.css">
 </head>
 <body>
+    <!-- Enllaç per saltar el menú amb el teclat (apareix en prémer Tab) -->
+    <a class="saltar-contingut" href="#contingut">Salta al contingut principal</a>
 
     <header>
         <!-- Logotip i menú principal -->
@@ -35,17 +37,19 @@
         </nav>
     </header>
 
-    <main>
+    <main id="contingut">
         <h1>Contacte</h1>
 
         <!-- Avís visible: el formulari no envia dades -->
         <p class="avis">
-            <strong>Formulari de demostració:</strong> no envia ni desa cap dada.
+            <strong>Formulari de demostració.</strong> Serveix per practicar la validació de formularis amb HTML.
+            La web no envia ni desa cap dada: si el vols provar, fes servir dades inventades.
         </p>
 
         <section>
-            <h2>Envia'ns la teva consulta</h2>
+            <h2>Prova el formulari de contacte</h2>
             <!-- Els camps no tenen atribut "name": així el navegador no envia cap dada -->
+            <p>Els camps marcats amb * són obligatoris.</p>
             <form action="#">
                 <label for="nom">Nom *</label>
                 <input type="text" id="nom" autocomplete="name" required>
@@ -65,14 +69,14 @@
                 <textarea id="missatge" rows="6" required></textarea>
 
                 <!-- Casella de privadesa: NO està marcada inicialment -->
+                <p><a href="Privadesa.html">Consulta la política de privadesa</a></p>
                 <div class="casella">
                     <input type="checkbox" id="privadesa" required>
-                    <label for="privadesa">He llegit i accepto la <a href="Privadesa.html">política de privadesa</a> *</label>
+                    <label for="privadesa">He llegit i accepto la política de privadesa *</label>
                 </div>
 
-                <button type="submit" class="boto">Enviar</button>
+                <button type="submit" class="boto">Comprovar formulari</button>
             </form>
-            <p>Els camps marcats amb * són obligatoris.</p>
         </section>
     </main>
 
@@ -89,7 +93,7 @@
             <section>
                 <h2>Ajuda</h2>
                 <ul>
-                    <li><a href="Contacte.html">Contacte</a></li>
+                    <li><a href="Contacte.html" aria-current="page">Contacte</a></li>
                     <li><a href="Privadesa.html">Política de privadesa</a></li>
                 </ul>
             </section>

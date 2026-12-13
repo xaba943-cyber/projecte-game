@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="projecte.css">
 </head>
 <body>
+    <!-- Enllaç per saltar el menú amb el teclat (apareix en prémer Tab) -->
+    <a class="saltar-contingut" href="#contingut">Salta al contingut principal</a>
 
     <header>
         <!-- Logotip i menú principal -->
@@ -35,7 +37,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="contingut">
         <h1>Política de privadesa</h1>
 
         <section class="bloc">
@@ -50,7 +52,9 @@
             <h2>Formulari de contacte</h2>
             <p>
                 El formulari de la pàgina de <a href="Contacte.html">Contacte</a> és de demostració.
-                Quan es prem el botó, les dades no s'envien a cap servidor, no es desen enlloc i no les rep ningú.
+                Els camps no tenen l'atribut <code>name</code>, per això els valors que s'hi escriuen no s'inclouen mai
+                en cap enviament: la web no recull, no envia i no desa cap dada. Si el formulari és correcte i es prem el botó,
+                la pàgina només es torna a carregar.
             </p>
         </section>
 
@@ -75,9 +79,9 @@
         <section class="bloc">
             <h2>Publicació de la web</h2>
             <p>
-                Si la web es publica amb GitHub Pages, el servei de GitHub pot registrar l'adreça IP de les
+                Aquesta web està publicada amb GitHub Pages. El servei de GitHub pot registrar l'adreça IP de les
                 persones que la visiten per motius de seguretat. Aquest registre el fa GitHub, no aquesta web.
-                Es pot consultar a la declaració de privadesa de GitHub.
+                Es pot consultar a la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaració de privadesa de GitHub</a> (en anglès).
             </p>
         </section>
     </main>

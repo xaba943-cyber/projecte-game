@@ -14,6 +14,7 @@
     --playstation: #003791;   /* blau PlayStation */
     --xbox: #107c10;          /* verd Xbox */
     --nintendo: #e60012;      /* vermell Nintendo */
+    --amplada-maxima: 1100px; /* amplada màxima del contingut */
 }
 
 /* ---------- Estils generals ---------- */
@@ -42,14 +43,35 @@ a {
     color: var(--game);
 }
 
-/* Contorn visible quan es navega amb el teclat (tecla Tab) */
+/* Contorn visible quan es navega amb el teclat (tecla Tab).
+   Combina una vora fosca i una de blanca perquè es vegi
+   tant sobre fons clars com sobre fons foscos. */
 a:focus,
 button:focus,
 input:focus,
 select:focus,
 textarea:focus {
-    outline: 3px solid #ffbf00;
-    outline-offset: 2px;
+    outline: 3px solid #222222;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #ffffff;
+}
+
+/* Enllaç per saltar el menú i anar directament al contingut.
+   Està amagat a dalt i apareix quan es prem la tecla Tab. */
+.saltar-contingut {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background-color: #ffffff;
+    color: #222222;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+.saltar-contingut:focus {
+    top: 10px;
 }
 
 /* ---------- Capçalera i menú ---------- */
@@ -60,7 +82,7 @@ header {
 
 /* Logotip a l'esquerra i menú a la dreta */
 .capcalera {
-    max-width: 1100px;
+    max-width: var(--amplada-maxima);
     margin: 0 auto;
     padding: 10px 20px;
     display: flex;
@@ -96,9 +118,12 @@ nav a:hover {
     background-color: var(--game-clar);
 }
 
-/* Pàgina on es troba l'usuari */
+/* Pàgina on es troba l'usuari: color de fons i subratllat,
+   així no es distingeix només pel color */
 nav a.actiu {
     background-color: var(--game);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 /* Barra de plataformes: cada enllaç té el color de la seva marca */
@@ -107,7 +132,7 @@ nav a.actiu {
 }
 
 .menu-plataformes ul {
-    max-width: 1100px;
+    max-width: var(--amplada-maxima);
     margin: 0 auto;
     padding: 0 20px;
     gap: 0;
@@ -147,7 +172,7 @@ nav a.actiu {
 
 /* ---------- Contingut principal ---------- */
 main {
-    max-width: 1100px;
+    max-width: var(--amplada-maxima);
     margin: 0 auto;
     padding: 20px;
 }
@@ -303,6 +328,7 @@ form .boto:hover {
 
 .plataforma {
     flex: 1;
+    min-width: 0; /* permet que la caixa s'estreny més que el seu contingut */
     color: #ffffff;
     text-align: center;
     padding: 25px 15px;
@@ -328,7 +354,9 @@ form .boto:hover {
 
 /* Logotip de cada marca (dins dels títols h2 i h3) */
 .logo-marca {
-    height: 50px;
+    width: 200px;
+    max-width: 100%; /* mai més ample que la seva caixa */
+    height: auto;
     display: block;
     margin: 0 auto;
     color: #ffffff; /* color del text alternatiu si falta la imatge */
@@ -344,8 +372,21 @@ form .boto:hover {
 
 /* Al títol, el logotip va a l'esquerra */
 .titol-plataforma .logo-marca {
-    height: 40px;
+    width: 160px;
     margin: 0;
+}
+
+/* Bàner: avís curt que és un projecte acadèmic */
+.banner .avis-academic {
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* Enllaç a la pàgina actual dins del peu */
+footer a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
 }
 
 /* ---------- Franja de serveis ---------- */
@@ -385,6 +426,16 @@ form .boto:hover {
 }
 
 /* ---------- Taula ---------- */
+/* Contenidor de la taula: si no hi cap, es pot desplaçar de costat */
+.taula-responsive {
+    overflow-x: auto;
+}
+
+.taula-responsive:focus {
+    outline: 3px solid var(--game);
+    outline-offset: 3px;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -401,6 +452,12 @@ td {
 th {
     background-color: var(--game);
     color: #ffffff;
+}
+
+/* El nom de cada videojoc (primera cel·la de cada fila) és una capçalera de fila */
+tbody th {
+    background-color: transparent;
+    color: #222222;
 }
 
 /* Files alternes amb un morat molt suau per llegir millor */
@@ -473,7 +530,7 @@ footer {
 
 /* Tres columnes d'enllaços */
 .peu-columnes {
-    max-width: 1100px;
+    max-width: var(--amplada-maxima);
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -516,6 +573,15 @@ footer a:hover {
     }
 }
 
+/* ---------- Responsive: tauletes petites ---------- */
+/* Els tres logotips de les plataformes no hi caben en fila */
+@media (max-width: 800px) {
+    .plataformes {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
 /* ---------- Responsive: mòbils ---------- */
 @media (max-width: 600px) {
     .capcalera {
@@ -525,6 +591,22 @@ footer a:hover {
     nav ul {
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    /* Menú principal en dues columnes: Inici i Videojocs a dalt,
+       Sobre GAME i Contacte a sota */
+    .capcalera nav {
+        width: 100%;
+    }
+
+    .capcalera nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .capcalera nav a {
+        text-align: center;
     }
 
     .graella,
@@ -545,5 +627,19 @@ footer a:hover {
 
     .banner h1 {
         font-size: 30px;
+    }
+
+    /* Caràtules una mica més baixes i taula més compacta */
+    .targeta img {
+        height: 240px;
+    }
+
+    th,
+    td {
+        padding: 6px;
+    }
+
+    .etiqueta {
+        padding: 2px 6px;
     }
 }
