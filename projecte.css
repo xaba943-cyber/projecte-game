@@ -258,9 +258,6 @@ form .boto:hover {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-.targeta:hover {
-    box-shadow: 0 4px 16px rgba(106, 27, 154, 0.4);
-}
 
 /* La vora de dalt de cada targeta té el color de la seva plataforma */
 .targeta.ps {
@@ -498,7 +495,7 @@ form textarea {
     border: 1px solid #888888;
     border-radius: 4px;
     font-size: 16px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: inherit; /* la mateixa lletra que la resta de la web */
 }
 
 /* La casella de privadesa va al costat del text */
@@ -615,7 +612,7 @@ footer a:hover {
         grid-template-columns: 1fr;
     }
 
-    .plataformes,
+    /* Les plataformes ja van en columna des de 800px */
     .serveis {
         flex-direction: column;
         gap: 10px;
