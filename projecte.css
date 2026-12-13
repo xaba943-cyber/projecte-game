@@ -373,6 +373,12 @@ form .boto:hover {
     margin: 0;
 }
 
+/* Indicació per desplaçar la taula al mòbil */
+.nota-taula {
+    font-size: 14px;
+    font-style: italic;
+}
+
 /* Bàner: avís curt que és un projecte acadèmic */
 .banner .avis-academic {
     font-size: 15px;
@@ -588,6 +594,18 @@ footer a:hover {
     nav ul {
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    /* Barra de plataformes més compacta perquè les tres marques
+       hi càpiguen en una sola fila fins i tot a 320px */
+    .menu-plataformes ul {
+        padding: 0 5px;
+    }
+
+    .menu-plataformes a {
+        font-size: 12px;
+        padding-left: 8px;
+        padding-right: 8px;
     }
 
     /* Menú principal en dues columnes: Inici i Videojocs a dalt,
